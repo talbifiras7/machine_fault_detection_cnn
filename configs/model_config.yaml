@@ -1,0 +1,40 @@
+# Model Configuration — Lightweight 1D CNN for STM32 deployment
+
+model:
+  name: "FaultDetector1DCNN"
+
+  # Input shape: (n_features, 1) — 1024 FFT bins, 1 channel
+  input_length: 1024
+  input_channels: 1
+
+  # ── Convolutional blocks ───────────────────────────────────────────────────
+  # Each block: Conv1D → BatchNorm → ReLU → MaxPool → Dropout
+  conv_blocks:
+    - filters: 32
+      kernel_size: 7
+      pool_size: 2
+      dropout: 0.2
+
+    - filters: 64
+      kernel_size: 5
+      pool_size: 2
+      dropout: 0.2
+
+    - filters: 128
+      kernel_size: 3
+      pool_size: 2
+      dropout: 0.25
+
+  # ── Head ───────────────────────────────────────────────────────────────────
+  use_global_avg_pool: true     # replaces Flatten; reduces params & friendly for TFLite
+  dense_units: 64
+  dense_dropout: 0.3
+
+  # Output
+  output_activation: "sigmoid"  # binary classification
+  output_units: 1
+
+  # Regularisation
+  use_batch_norm: true
+  kernel_regularizer: null       # null | "l2"
+  l2_lambda: 0.0001

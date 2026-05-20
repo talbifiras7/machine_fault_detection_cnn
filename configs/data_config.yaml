@@ -1,0 +1,41 @@
+# Data Configuration
+
+data:
+  # Raw CSV paths (relative to project root)
+  healthy_csv: "data/raw/healthy.csv"
+  faulty_csv:  "data/raw/faulty.csv"
+
+  # Processed artefacts (written by preprocessing pipeline)
+  processed_dir: "data/processed"
+  scaler_path:   "data/processed/scaler.pkl"
+
+  # Column layout in raw CSVs
+  # col 0  → sample index (dropped)
+  # col 1  → label  (0 = healthy, 1 = faulty)
+  # col 2+ → 1024 FFT magnitude bins
+  index_col: 0          # column position of sample index
+  label_col: 1          # column position of label
+  feature_start_col: 2  # first feature column position
+  n_features: 1024      # number of FFT bins
+
+  # Labels
+  class_names:
+    - "Healthy"
+    - "Faulty"
+  n_classes: 2
+
+  # Split ratios (must sum to 1.0)
+  train_ratio: 0.70
+  val_ratio:   0.15
+  test_ratio:  0.15
+
+  # Reproducibility
+  random_seed: 42
+
+  # Imbalance handling
+  # Options: null | "oversample" | "class_weight"
+  imbalance_strategy: "class_weight"
+
+  # Normalisation
+  # Options: "standard" | "minmax"
+  scaler_type: "standard"

@@ -1,0 +1,61 @@
+# =============================================================================
+# Training Configuration
+# =============================================================================
+
+training:
+  # ── Basic ──────────────────────────────────────────────────────────────────
+  epochs: 80
+  batch_size: 64
+  random_seed: 42
+
+  # ── Optimiser ──────────────────────────────────────────────────────────────
+  optimizer: "adam"
+  learning_rate: 0.001
+
+  # ── Loss ───────────────────────────────────────────────────────────────────
+  loss: "binary_crossentropy"
+
+  # ── Metrics ────────────────────────────────────────────────────────────────
+  metrics:
+    - "accuracy"
+    - "AUC"
+
+  # ── Callbacks ──────────────────────────────────────────────────────────────
+  early_stopping:
+    monitor: "val_loss"
+    patience: 12
+    restore_best_weights: true
+    min_delta: 0.0001
+
+  reduce_lr:
+    monitor: "val_loss"
+    factor: 0.5
+    patience: 6
+    min_lr: 0.00001
+    verbose: 1
+
+  # ── Checkpointing ──────────────────────────────────────────────────────────
+  checkpoint:
+    save_best_only: true
+    monitor: "val_loss"
+    save_weights_only: false
+
+  # ── TensorBoard ────────────────────────────────────────────────────────────
+  tensorboard:
+    enabled: true
+    histogram_freq: 1
+
+  # ── Output paths ───────────────────────────────────────────────────────────
+  output_dir:      "outputs"
+  models_dir:      "outputs/models"
+  figures_dir:     "outputs/figures"
+  metrics_dir:     "outputs/metrics"
+  logs_dir:        "outputs/logs"
+
+  # Best model filename (saved by ModelCheckpoint)
+  best_model_name: "best_model.keras"
+  final_model_name: "final_model.keras"
+
+  # ── tf.data pipeline ───────────────────────────────────────────────────────
+  prefetch_buffer: -1    # AUTOTUNE = -1
+  shuffle_buffer: 1000
